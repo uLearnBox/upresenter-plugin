@@ -32,7 +32,7 @@ results. These tools run on the server and need **no open editor tab**.
 
 | The user wants to | Tools |
 |---|---|
-| See their classes | `listClasses` (`archived: true` for archived ones) |
+| See their classes | `listClasses`, with `nameContains` to find one by name (`archived: true` for archived ones) |
 | See one class: students, lessons, join code, pending requests | `getClass` |
 | Create a class | `createClass` with `name`, optional `description` and `color` |
 | Rename it, change its colour, auto-approve joins, make lessons unlock in order | `updateClass` |
@@ -41,7 +41,7 @@ results. These tools run on the server and need **no open editor tab**.
 | Approve or decline a request to join | `answerClassJoinRequest` with the `userId` from `getClass` |
 | Remove a student | `removeStudentFromClass` |
 | Give presentations to a class | `assignPresentationsToClass` with ids from `listPresentations` |
-| Give a Live quiz to a class | `createLivePractice` with the quiz and `classId: "up:<classId>"` (see `create-live-quiz`) |
+| Give a Live quiz to a class | `createLivePractice` with the quiz and `classId: "up:<classId>"` (see `create-live-quiz`). Share its `studentUrl` with the class: the quiz joins the class's lessons once the first student finishes |
 | Take lessons off a class | `removePresentationsFromClass` with the `lessonId` values from `getClass` |
 | How the class is doing | `getClassReport` |
 | How one student is doing | `getClassStudentReport` |

@@ -112,8 +112,9 @@ returns `studentUrl` and `code` to share with the class, and `resultsUrl` for th
 | `review` | play at most 10 questions, the least remembered first |
 
 To give it to one class, pass `classId` from `listLiveClasses`: a Live class roster, or a uPresenter
-class written `up:<id>`. The practice then appears in that class and its results in the class report
-(`manage-classes`). Without a class anyone with the link can play.
+class written `up:<id>`. Students pick their name from the class list, and once the first student
+finishes, the quiz joins that class's lessons and its results its report (`manage-classes`). Without a
+class anyone with the link can play.
 
 A practice plays the quiz's published version, so publish a new or changed quiz first
 (`publishLiveQuiz`). `listLivePractices` lists the user's practice links with how many students started
