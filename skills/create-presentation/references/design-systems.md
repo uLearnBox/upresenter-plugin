@@ -34,7 +34,7 @@ Mood: confident, energetic, keynote-like. Best for: business reviews, launches, 
 
 - **Rhythm**: 60 % dark · 25 % white (ink `#1E1E1E`) · 15 % full accent.
 - **Signature**: uppercase letter-spaced eyebrow in the accent; two-tone titles (last word in accent); short accent rule under titles; split cover with full-bleed photo; giant statistic on the accent; KPI cards on `#2C2C2C`; "you are here" filled box.
-- **Pictures**: `fu` photos, one or two people or objects, dark with warm rim light.
+- **Pictures**: `gp` photos, one or two people or objects, dark with warm rim light.
 - **Avoid**: more than one accent, centred body text, light photos.
 
 ### 2. Clean Corporate
@@ -46,7 +46,7 @@ Mood: calm, trustworthy, orderly. Best for: training, HR, policy, onboarding.
 
 - **Rhythm**: 75 % white · 15 % navy `#0B1F3A` (white text) for section and statement slides · 10 % pale blue `#EEF2F8` cards backgrounds.
 - **Signature**: left-aligned titles with a small blue label above; rounded white cards with soft shadow on the pale page; icon lists (`addList` with `icon:` markers) in blue circles; process infographics and tables with a navy header row.
-- **Pictures**: `fu` photos of people at work, bright and candid; icons for concepts.
+- **Pictures**: `gp` photos of people at work, bright and candid; icons for concepts.
 - **Avoid**: dark full-bleed photos, decorative fonts, more than two colours per slide.
 
 ### 3. Swiss Editorial
@@ -58,7 +58,7 @@ Mood: intellectual, precise, typographic. Best for: strategy, research, reports.
 
 - **Rhythm**: 85 % white · 10 % black (`#111111`, white text) statements · 5 % red accent.
 - **Signature**: huge tight headlines (64–96 px, weight 800) aligned to a strict left edge; thin black dividers (1 px) separating rows; numbered sections in red ("01 —"); asymmetric `ratio-1-2` layouts with a narrow label column; tables and charts in black + one red series.
-- **Pictures**: few; black-and-white `fu` photos cropped hard, or none — typography carries it.
+- **Pictures**: few; black-and-white `gp` photos cropped hard, or none — typography carries it.
 - **Avoid**: rounded corners, shadows, gradients, icons as decoration, centred layouts.
 
 ### 4. Data Report
@@ -82,7 +82,7 @@ Mood: optimistic, modern, ambitious. Best for: startup and product decks, SaaS d
 
 - **Rhythm**: 70 % gradient dark · 20 % light `#EDE8FF` (ink `#14102A`) · 10 % statement on a vivid gradient (`setSlideCSSStyle {background: "linear-gradient(135deg, #7B5CFF 0%, #FF5CA8 100%)"}`).
 - **Signature**: glass cards (`background: rgba(255, 255, 255, 0.08)`, `backdrop-filter:blur`, radius 20); gradient-coloured key numbers via rich text in pink; pill-shaped labels; product screenshots in rounded frames; roadmap timeline.
-- **Pictures**: `fu` product/people shots with violet light, or device mockups.
+- **Pictures**: `gp` product/people shots with violet light, or device mockups.
 - **Avoid**: flat grey slides, serif fonts, busy backgrounds behind charts.
 
 ### 6. Warm Classroom
@@ -94,7 +94,7 @@ Mood: friendly, encouraging, energetic. Best for: school lessons (6–15 y).
 
 - **Rhythm**: warm cream base; every third slide a bold colour block (coral, sky or yellow).
 - **Signature**: rounded cards in different accent colours for list items; big friendly icons; numbered steps in circles; "Em có biết?" callout buttons with pop-up dialogs; questions with confetti; mascots via illustration.
-- **Pictures**: `rc3` illustrations (consistent characters), not photos.
+- **Pictures**: `gf` illustrations (consistent characters), not photos.
 - **Avoid**: dense text, dark slides, thin fonts, stock-photo realism.
 
 ### 7. Storybook
@@ -106,7 +106,7 @@ Mood: gentle, whimsical, imaginative. Best for: early childhood, stories, readin
 
 - **Rhythm**: paper-white base; full-page illustrations for story beats; soft coloured cards.
 - **Signature**: one large illustration per slide with 1–2 short lines in big type; reveal activities (tap the picture → show the word); drag-words and matching with images; narration if the user has recordings (`interactions.md`, section 9).
-- **Pictures**: `rc3` watercolour illustrations with the same characters described each time.
+- **Pictures**: `gf` watercolour illustrations with the same characters described each time.
 - **Avoid**: more than 12 words per slide, sharp corners, photos.
 
 ### 8. Academic Scholarly
@@ -118,7 +118,7 @@ Mood: rigorous, classic, credible. Best for: university lectures, thesis defence
 
 - **Rhythm**: ivory base · burgundy section dividers with gold rule · occasional navy statement slide.
 - **Signature**: serif titles, sans body; numbered sections ("§2"); definition boxes with a burgundy left bar (narrow coloured group + text in a `row`); citations in small grey text; quotes in italic serif; tables with thin rules; timelines for historical context.
-- **Pictures**: `fu` archival-looking photos or diagrams; charts with muted palette.
+- **Pictures**: `gp` archival-looking photos or diagrams; charts with muted palette.
 - **Avoid**: neon, heavy shadows, playful animations, emoji-like icons.
 
 ### 9. Science Lab
@@ -130,7 +130,7 @@ Mood: technical, exploratory. Best for: STEM lessons, engineering, tech talks.
 
 - **Rhythm**: dark navy base · white "lab notebook" slides for worked examples · cyan highlight slides for key formulas.
 - **Signature**: monospace-looking labels (JetBrains Mono via rich text `font`) for variables and units; diagrams with thin cyan lines and labelled shapes (flowchart shapes); process and cycle infographics; hotspot/label questions on diagrams; slider questions for estimates.
-- **Pictures**: `fu` macro/lab photos or `rc3` technical diagrams.
+- **Pictures**: `gp` macro/lab photos or `gf` technical diagrams.
 - **Avoid**: cartoon illustrations, warm beige backgrounds.
 
 ### 10. Tech Neon
@@ -142,7 +142,7 @@ Mood: electric, immersive. Best for: gaming, esports, cyber security, youth even
 
 - **Rhythm**: dark throughout; accent glow cards; one or two full-bleed neon photos.
 - **Signature**: uppercase condensed titles; glowing borders (`border-color` accent + `box-shadow` glow); HUD-style numbered labels; progress bar bound to a score variable; timed challenges with confetti.
-- **Pictures**: `fu` neon scenes; no people close-ups needed.
+- **Pictures**: `gp` neon scenes; no people close-ups needed.
 - **Avoid**: pastel colours, serif fonts, white slides.
 
 ### 11. Nature Calm
@@ -154,7 +154,7 @@ Mood: calm, organic, reassuring. Best for: wellbeing, sustainability, food, envi
 
 - **Rhythm**: sand base · deep green `#1F3D2B` sections (cream text) · photo slides of nature.
 - **Signature**: rounded organic cards; leaf/sun icons from Material Symbols (`eco`, `spa`, `water_drop`); cycle infographic for life cycles; before/after comparisons; calm reflection questions in survey mode.
-- **Pictures**: `fu` nature and people-outdoors photos, soft light.
+- **Pictures**: `gp` nature and people-outdoors photos, soft light.
 - **Avoid**: neon, black backgrounds, aggressive red.
 
 ### 12. Medical Clinical
@@ -166,7 +166,7 @@ Mood: clean, precise, caring. Best for: medical training, patient education, saf
 
 - **Rhythm**: white base · teal-tint `#DDF4F6` panels · red (`accents[1]`) only for warnings.
 - **Signature**: step-by-step procedures (process infographic, numbered list); do/don't comparison cards (green check vs red cross icons); anatomy label questions; hotspot questions on images; clear warning callouts.
-- **Pictures**: `fu` photos of care settings; labelled diagrams for anatomy.
+- **Pictures**: `gp` photos of care settings; labelled diagrams for anatomy.
 - **Avoid**: dark themes, playful motion, red outside warnings.
 
 ### 13. Luxury Elegant
@@ -178,7 +178,7 @@ Mood: refined, premium, spacious. Best for: fashion, hospitality, real estate, w
 
 - **Rhythm**: near-black base · ivory `#F3ECDD` slides (ink `#14120F`) · full-bleed photos.
 - **Signature**: thin gold rules and frames (1 px borders in gold); wide letter-spaced uppercase labels; big italic serif quotes; lots of empty space; single hero image per slide.
-- **Pictures**: `fu` editorial photos with golden light.
+- **Pictures**: `gp` editorial photos with golden light.
 - **Avoid**: bright colours, icons, dense bullets, bouncy motion.
 
 ### 14. Vintage Heritage
@@ -190,7 +190,7 @@ Mood: warm, nostalgic, storytelling. Best for: history, literature, arts, cultur
 
 - **Rhythm**: parchment base · olive `#3E4A3D` sections (cream text) · archival photo slides.
 - **Signature**: framed photos (border + shadow like prints); timelines of eras; quotes from historical figures; "then vs now" comparisons; sequence questions for chronology.
-- **Pictures**: `fu` with vintage/sepia treatment, or `rc3` engraving-style illustrations.
+- **Pictures**: `gp` with vintage/sepia treatment, or `gf` engraving-style illustrations.
 - **Avoid**: neon, glassmorphism, modern tech iconography.
 
 ### 15. Vietnamese Heritage
@@ -202,7 +202,7 @@ Mood: festive, dignified, rooted. Best for: Vietnamese culture, Tết, tourism, 
 
 - **Rhythm**: warm ivory base · deep red `#B3202A` section slides (gold and ivory text) · photo slides of places and festivals.
 - **Signature**: gold thin frames and dividers; red section covers with large serif titles; subtle traditional pattern backgrounds generated as images (`imageStyle` + "seamless subtle pattern, low contrast") behind section titles; timelines of dynasties/festivals; gallery layouts for places; matching questions (festival ↔ month).
-- **Pictures**: `fu` photos of Vietnamese places and people in respectful, documentary style.
+- **Pictures**: `gp` photos of Vietnamese places and people in respectful, documentary style.
 - **Avoid**: clichés that stereotype, garish saturation, mixing Chinese/Japanese motifs.
 
 ### 16. Brutalist Poster
@@ -214,7 +214,7 @@ Mood: loud, raw, attention-grabbing. Best for: marketing campaigns, creative age
 
 - **Rhythm**: white and full yellow `#FFE500` slides alternate; black statement slides (white text); no gradients.
 - **Signature**: gigantic uppercase words filling the slide; thick black borders (4–6 px) on boxes; hard offset shadows (`box-shadow: 8px 8px 0 #000000`); stickers/labels rotated a few degrees (`transform:rotate`); numbers as huge graphic elements.
-- **Pictures**: `fu` grainy flash photos, cut into hard rectangles.
+- **Pictures**: `gp` grainy flash photos, cut into hard rectangles.
 - **Avoid**: soft shadows, pastels, thin fonts, centred calm layouts.
 
 ### 17. Soft Pastel
@@ -226,7 +226,7 @@ Mood: friendly, light, contemporary. Best for: lifestyle, social media, communit
 
 - **Rhythm**: near-white base on a pastel gradient page · pastel colour-block cards · one lavender statement slide per section.
 - **Signature**: floating rounded cards with coloured headers; pill tags; illustrated icons; sticky-note style brainstorm grids (`tiles` layouts); polls in survey mode; reveal cards.
-- **Pictures**: `fu` airy lifestyle photos or `rc3` soft illustrations.
+- **Pictures**: `gp` airy lifestyle photos or `gf` soft illustrations.
 - **Avoid**: black backgrounds, harsh contrast, dense tables.
 
 ### 18. Acid Brutalist
@@ -256,7 +256,7 @@ Best for: primary-school quizzes, game nights, gamified reviews, coding clubs.
 {"name": "Arcade Pixel", "primary": "#FFC928", "accents": ["#3AA0FF", "#2FB344", "#FFFFFF", "#8A5A2B", "#101010", "#FFF3C4", "#101010"], "title": "#FFFFFF", "subtitle": "#FFC928", "body": "#101010", "slideBackground": "linear-gradient(180deg, #2E8BFF 0%, #8FD3FF 100%)", "pageBackground": "#1B5FD1", "titleFont": "VT323", "bodyFont": "Chakra Petch", "titleSize": 88, "titleWeight": 400, "bodySize": 20, "radius": 12, "shadow": "6px 6px 0 #101010", "imageStyle": "16-bit pixel art sprite on transparent background, bright saturated colours, crisp pixels"}
 ```
 
-- **Signature**: a pixel ground strip of grass and dirt as an SVG at the bottom of every slide; pixel coins, bricks, stars and pipes as SVG or `rc3` sprites at the edges; questions on a black rounded "screen" card with a yellow pill label above it; the answer revealed on the next slide or by a click.
+- **Signature**: a pixel ground strip of grass and dirt as an SVG at the bottom of every slide; pixel coins, bricks, stars and pipes as SVG or `gf` sprites at the edges; questions on a black rounded "screen" card with a yellow pill label above it; the answer revealed on the next slide or by a click.
 - **Avoid**: photos, gradients other than the sky, thin fonts.
 
 ### 21. Y2K Digital Collage
@@ -337,7 +337,7 @@ Best for: history and literature projects, group projects, memories, heritage tr
 {"name": "Vintage Scrapbook", "primary": "#8C5A3C", "accents": ["#C9A66B", "#E9DFC7", "#FFFFFF", "#8A7F70", "#F6F0E1", "#EFE4CC", "#2E241B"], "title": "#2E241B", "subtitle": "#8C5A3C", "body": "#3F352B", "slideBackground": "#D9C7A7", "pageBackground": "#C8B28C", "titleFont": "Old Standard TT", "bodyFont": "Alegreya", "titleSize": 54, "titleWeight": 700, "bodySize": 19, "radius": 2, "shadow": "0 6px 14px rgba(46, 36, 27, 0.25)", "imageStyle": "vintage sepia photograph, aged paper texture, soft grain, faded edges"}
 ```
 
-- **Signature**: **torn-paper edges** at the top and bottom; pressed-flower line drawings at the corners (SVG or `rc3`); newspaper scraps and stamps as images; cream note cards with paper-clip and tape pieces, slightly rotated (±2°); polaroid photos; a timeline on wooden sign arrows (SEQ-3 variant).
+- **Signature**: **torn-paper edges** at the top and bottom; pressed-flower line drawings at the corners (SVG or `gf`); newspaper scraps and stamps as images; cream note cards with paper-clip and tape pieces, slightly rotated (±2°); polaroid photos; a timeline on wooden sign arrows (SEQ-3 variant).
 - **Avoid**: neon, flat vector icons, perfectly aligned grids.
 
 ### 29. Iridescent Chrome
@@ -387,7 +387,7 @@ Best for: young learners, K-culture and fandom topics, class clubs, cute group p
 {"name": "Kawaii Pastel", "primary": "#FF7FAF", "accents": ["#A7C7FF", "#FFE08A", "#FFFFFF", "#C9A3B5", "#FFFFFF", "#FFE4EE", "#5A3A4A"], "title": "#FF5C98", "subtitle": "#8A6CFF", "body": "#5A3A4A", "slideBackground": "#FDE8F0", "pageBackground": "#F9CFE0", "titleFont": "Mali", "bodyFont": "Quicksand", "titleSize": 54, "titleWeight": 700, "bodySize": 19, "radius": 24, "shadow": "0 6px 0 rgba(255, 127, 175, 0.35)", "imageStyle": "kawaii chibi sticker illustration, pastel pink lilac and butter yellow, thick outlines, white border"}
 ```
 
-- **Signature**: a **checker or gingham background**; bows, stars and a small mascot as `rc3` stickers; content on white cards with **stitched frames** (dashed border); notebook paper and clipboards as cards; chunky rounded titles in pink with a white offset shadow.
+- **Signature**: a **checker or gingham background**; bows, stars and a small mascot as `gf` stickers; content on white cards with **stitched frames** (dashed border); notebook paper and clipboards as cards; chunky rounded titles in pink with a white offset shadow.
 - **Avoid**: photos, dark colours, serif fonts.
 
 ### 34. Broadsheet
@@ -407,7 +407,7 @@ Best for: Asian history and literature, poetry, calligraphy, cultural festivals,
 {"name": "Ink Wash", "primary": "#B8322A", "accents": ["#3A3A3A", "#D9CBB0", "#FFFFFF", "#8C8578", "#F1E9DA", "#E9D5C8", "#1C1A17"], "title": "#1C1A17", "subtitle": "#B8322A", "body": "#34302A", "slideBackground": "#F1E9DA", "pageBackground": "#E3D6BE", "titleFont": "Charm", "bodyFont": "Alegreya", "titleSize": 60, "titleWeight": 700, "bodySize": 19, "radius": 0, "shadow": "none", "imageStyle": "traditional East Asian ink wash painting, sumi-e brush strokes, misty mountains, muted black with red accents, rice paper"}
 ```
 
-- **Signature**: ink-wash paintings (`fu`) as full-bleed or half-bleed backgrounds; a **red brush-stroke swash** SVG behind each title; script titles; torn rice-paper edges; a red seal square as a sticker; cream text panels over the painting.
+- **Signature**: ink-wash paintings (`gp`) as full-bleed or half-bleed backgrounds; a **red brush-stroke swash** SVG behind each title; script titles; torn rice-paper edges; a red seal square as a sticker; cream text panels over the painting.
 - **Avoid**: sans-serif titles, bright colours other than the red.
 
 ### 36. Infographic Flat

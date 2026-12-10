@@ -101,7 +101,8 @@ returns `studentUrl` and `code` to share with the class, and `resultsUrl` for th
 
 - `closesAt` is the deadline and `opensAt` the start, both ISO 8601 date-times with the user's time zone
   (`2026-12-18T17:00:00+07:00`). Work out the date from what the user says ("Friday 5 pm") and the
-  current date, and say the exact date back to them. Leave both out for a link that stays open.
+  current date, and say the exact date back to them. A time without its zone is refused: ask the
+  user's time zone when you do not know it. Leave both out for a link that stays open.
 - `kind` is how it runs. Choose with the user when they care; otherwise keep the default `practice`.
 
 | `kind` | Students |
@@ -111,21 +112,24 @@ returns `studentUrl` and `code` to share with the class, and `resultsUrl` for th
 | `mastery` | replay the still-wrong questions until most are right |
 | `review` | play at most 10 questions, the least remembered first |
 
-To give it to one class, pass `classId` from `listLiveClasses`: a Live class roster, or a uPresenter
+To give it to one class, pass `classId` from `listLiveClasses` (`nameContains` finds one by name): a Live class roster, or a uPresenter
 class written `up:<id>`. Students pick their name from the class list, and once the first student
 finishes, the quiz joins that class's lessons and its results its report (`manage-classes`). Without a
 class anyone with the link can play.
 
 A practice plays the quiz's published version, so publish a new or changed quiz first
 (`publishLiveQuiz`). `listLivePractices` lists the user's practice links with how many students started
-and finished.
+and finished, newest first; pass `quizId` or `classId` to see only one quiz's or one class's.
 
 ## 7. Read the results
 
 | The user asks about | Tools |
 |---|---|
 | A game hosted live | `listLiveSessions` with the quiz id, then `getLiveSessionReport` with its `roomId` |
-| A practice link | `listLivePractices`, then `getLivePracticeResults` with the practice id |
+| A practice link | `listLivePractices` (with `quizId` or `classId` to narrow it), then `getLivePracticeResults` with the practice id |
+
+The list tools return 25 items by default with `total` and `hasMore`; pass `offset` (and `limit`, up to
+50) for the next page rather than assuming the first page is everything.
 
 Both reports give each question's text and how many got it right (`hardestQuestions` lists the
 weakest, by number) and each student's score, `score10`, level (T, H or C, Vietnamese Circular 27)
@@ -146,7 +150,8 @@ Live classes are simple rosters (a class number and a name per student) that pla
 from, so reports follow the school's list; students need no account. uPresenter classes (students with
 accounts) belong to `manage-classes`, and `listLiveClasses` lists both.
 
-- `listLiveClasses` lists them with their student counts; `getLiveClassRoster` reads one roster.
+- `listLiveClasses` lists them with their student counts (`nameContains` to find one);
+  `getLiveClassRoster` reads one Live roster, and `getClass` the students of an `up:` class.
 - `createLiveClass` takes `name`, optional `grade` and `schoolYear`, and `students` (up to 200, each with
   `number` and `name`); `addLiveClassStudents` adds more. Check the list with the user before creating.
 

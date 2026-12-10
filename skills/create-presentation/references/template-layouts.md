@@ -157,17 +157,17 @@ paragraph. Take `slideId` and `shapeId` from the insert result and pass both.
      credits, and wait for a yes. Stay within what they agreed to.
   3. One call per picture: `generateShapeImage {slideId, shapeId, prompt, model, ratio}`, with the
      slot's ids (from `imageSlots` of `insertTemplateSlides`, or `addImagePlaceholder`). **Always
-     pass `model`**: without it a template picture slot reuses the model saved on it (often `fu`,
-     60 credits), not the cheap default. Pass the `ratio` closest to the slot (`16:9` for a
+     pass `model`**: without it a template picture slot reuses the model saved on it (often `gp`,
+     155 credits), not the cheap default. Pass the `ratio` closest to the slot (`16:9` for a
      full-bleed or banner slot, `3:4` for a half-slide column, `1:1` for a square card).
   4. Write the prompt in English: one clear subject, setting, light and composition. Describe what
      you want rather than what you do not want: models ignore "no text", so ask for "plain
      unbranded surfaces, solid-color clothing without markings". For people say "waist-up
      portrait" or "full body in frame" and keep poses simple; avoid hands holding small objects
      and crowds. The deck theme's picture style, when it has one, is added to the prompt by the
-     app: describe the subject, not the style. Pick the model for the job: `fu` for photographs
-     (`fp` cheaper), `rc3` for illustrations, `ig3b` when the picture must contain readable words,
-     `fs` (cheap) only for scenery and objects without people.
+     app: describe the subject, not the style. Pick the model for the job: `gp` (Gemini Pro Image) for photographs
+     and pictures that must contain readable words (`gf` cheaper), `gpti` or `gf` for illustrations,
+     `gptf` (cheap, draft quality) only for scenery and objects without people.
   5. Look at every generated picture with `getSlideImage`. Distorted hands or faces, gibberish
      lettering or a picture that does not match the slide: regenerate that one picture once, and
      ask before spending credits a second time. The slide picture is small: say in the report

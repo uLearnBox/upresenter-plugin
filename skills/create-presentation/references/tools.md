@@ -196,7 +196,7 @@ Image sources: `source` (a resource filename or an http(s) URL), `dataUrl`, or `
 - `convertImageFormat {slideId, shapeId, format: png | jpg | webp, quality?, compression?}` converts
   a stored raster image (`quality` 1-100 for jpg/webp only, `compression` 0-9 for png only); the
   source is kept so it can be undone. It does not redesign or upscale the image.
-- `upscaleImage {slideId, shapeId, scale: 2 | 4 | 8, faceEnhance?}` (offered only when the connection
+- `upscaleImage {slideId, shapeId, scale: 2 | 4 | 8}` (offered only when the connection
   has AI media; uses credits) makes an existing raster image sharper without replacing it.
 - `setContainerBackgroundImage {slideId, shapeId?, source, backgroundSize, backgroundPosition}`
 - `addAudio {source, controls, autoplay}`, `addVideo {source, controls, autoplay}` (video files:
