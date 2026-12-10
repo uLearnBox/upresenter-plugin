@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "upresenter-staging",
+  "displayName": "uPresenter STAGING",
+  "version": "1.2.3-staging.1",
+  "description": "Build and edit interactive presentations, lessons, quizzes and games, and create live class quizzes, in your uPresenter account.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Create a 10-slide lesson on photosynthesis for grade 6",
+    "Make a 10-question live quiz on the water cycle I can host in class",
+    "Review my open presentation and suggest improvements"
+  ]
+}

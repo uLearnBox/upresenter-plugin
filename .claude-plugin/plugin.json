@@ -1,0 +1,24 @@
+{
+  "name": "upresenter-staging",
+  "displayName": "uPresenter STAGING",
+  "version": "1.2.3-staging.1",
+  "description": "Build and edit interactive presentations, lessons, quizzes and games, and create live class quizzes, in your uPresenter account.",
+  "author": {
+    "name": "uLearnBox",
+    "url": "https://upresenter.ai"
+  },
+  "homepage": "https://upresenter.ai",
+  "repository": "https://github.com/uLearnBox/upresenter-plugin",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "slides",
+    "e-learning",
+    "quiz",
+    "games",
+    "lessons",
+    "fluid",
+    "education",
+    "uPresenter"
+  ]
+}

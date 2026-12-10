@@ -1,0 +1,20 @@
+{
+  "name": "upresenter-staging",
+  "interface": {
+    "displayName": "uPresenter STAGING"
+  },
+  "plugins": [
+    {
+      "name": "upresenter-staging",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
