@@ -19,8 +19,9 @@ presentation that the user has open in a uPresenter editor tab. They fail withou
    until the editor appears. Do not start editing before it does.
 
 `listPresentations`, `listTemplates`, `listThemes` and `getNewPresentationLink` work without an
-editor, and so do the uPresenter Live tools (`listLiveQuizzes`, `createLiveQuiz`,
-`createLiveQuizFromPresentation`, `publishLiveQuiz`, `startLiveSession`).
+editor, and so do the account-level tools: uPresenter Live (quizzes, games, practice, rosters, question
+bank, exam results; see `create-live-quiz`), classes (see `manage-classes`), and managing saved
+presentations: rename, copy, trash, sharing, export links and learner reports (see `manage-library`).
 
 ## Which skill for which task
 
@@ -28,7 +29,9 @@ editor, and so do the uPresenter Live tools (`listLiveQuizzes`, `createLiveQuiz`
 |---|---|
 | New presentation, lesson, pitch or report (fixed slides or fluid) | `create-presentation` |
 | Quiz, test, knowledge check, scoring and results inside a presentation | `create-quiz` |
-| Live class quiz that players join with a code, or a deck's questions played live | `create-live-quiz` |
+| Live class quiz that players join with a code, a deck's questions played live, a practice link, the question bank, Live rosters, or how a game, practice or exam went | `create-live-quiz` |
+| Classes: create, invite students, give lessons to a class, class and student progress | `manage-classes` |
+| Rename, copy, trash or restore a presentation, share it by link, export SCORM/xAPI/HTML5, learner results | `manage-library` |
 | Change an existing deck: wording, order, layout, styling, undo, act on reviewer comments | `edit-presentation` |
 | Translate or adapt a deck to another language or locale | `localize-presentation` |
 | Audit a deck and report what to fix, without changing it | `review-presentation` |
@@ -47,9 +50,9 @@ the skills describe) before telling the user it is done.
 Say so plainly, point the user to the uPresenter editor, and never pretend:
 
 - narration (only through `addNarration` when the connection lists it), music generation, version history, speaker notes, image alt text, video captions;
-- export (PowerPoint, PDF, video, SCORM, xAPI) and publishing or sharing settings;
-- classes, assignments, reports and account or billing settings (a Live quiz can be published and its
-  host screen opened, see `create-live-quiz`).
+- export to PowerPoint, PDF or video (SCORM, xAPI and HTML5 links: `manage-library`), inviting
+  collaborators and passwords;
+- account, plan, credit and billing settings, teams and licences, deleting anything for good.
 
 AI image generation is available only when the connection lists `generateShapeImage`. Do not convert a fixed deck to fluid with
 `setLayoutType`: choose a fluid template instead.
@@ -69,7 +72,7 @@ AI image generation is available only when the connection lists `generateShapeIm
 - When the user must choose (template, style, game, language, cost), use the host's structured question
   tool (`AskUserQuestion` in Claude Code, `request_user_input` in Codex) with 2 to 4 options and a
   recommended first option; fall back to a numbered list only when there is no such tool.
-- Codex and ChatGPT connect to a lean profile (`?tools=lean`): about 22 core tools plus the gateway tools
+- Codex and ChatGPT connect to a lean profile (`?tools=lean`): about 29 core tools plus the gateway tools
   `searchTools`, `describeTool` and `callTool`. Codex can still defer some of these behind its own
   `tool_search`, and a Codex that is connected to uPresenter as an app gets the full list, mostly
   deferred. When a tool named in a skill is missing, look it up with `tool_search` first, then find it

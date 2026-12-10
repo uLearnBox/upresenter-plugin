@@ -16,7 +16,7 @@ agy plugin install https://github.com/uLearnBox/upresenter-plugin/tree/staging
 
 Build and edit interactive presentations, lessons and quizzes in your
 [uPresenter](https://upresenter.ai) account from Claude, Codex, ChatGPT or Google Antigravity, and
-create live class quizzes that players join with a code.
+run live class quizzes, and manage your classes, sharing, exports and reports.
 
 ## What it does
 
@@ -34,10 +34,16 @@ server at `https://mcp.ubetas.com/mcp`. With it the assistant can:
 - build games (quiz shows, escape rooms) with timers, lives, variables and branching, and
   interactions such as reveals, tabs and hotspots;
 - set up the player: completion and success criteria, attempts, resume, buttons and mode;
-- review and summarize an existing presentation.
+- review and summarize an existing presentation;
+- create uPresenter Live quizzes, host them, give them as practice to a class, build them from the
+  question bank, keep Live class rosters, and read game, practice and exam results;
+- run your classes: create them, invite students, give them lessons, and read class and student
+  progress;
+- rename, copy, trash and restore presentations, share them by link, get SCORM, xAPI or HTML5
+  exports, and read learner reports, all without opening the editor.
 
-Ten skills teach the assistant how to do this well: `create-presentation` (from a template or
-designed from scratch), `create-quiz`, `edit-presentation`, `localize-presentation` (translate a
+Thirteen skills teach the assistant how to do this well: `create-presentation` (from a template or
+designed from scratch), `create-quiz`, `create-live-quiz`, `manage-classes`, `manage-library`, `edit-presentation`, `localize-presentation` (translate a
 deck and adapt it to a locale), `review-presentation` (audit a deck and report what to fix),
 `build-game`, `design-interactions`, `add-motion`, `configure-player-tracking` and
 `build-fluid-lesson`.
@@ -74,7 +80,7 @@ Then open `/plugins` in Codex, choose uPresenter and install it, and sign in to 
 asked. The plugin's `.mcp.json` registers the server `upresenter`; to register it yourself, run
 `codex mcp add upresenter --url "https://mcp.ubetas.com/mcp?tools=lean"` and then `codex mcp login upresenter`.
 
-Codex and ChatGPT fail or load only part of the tools when a server lists around 110 tools, so the Codex plugin (`.codex-mcp.json`) and the ChatGPT plugin (`mcp.json`) use the lean profile (`?tools=lean`): about 22 core tools plus three gateway tools, `searchTools`, `describeTool` and `callTool`. Codex may still keep some tools behind its own `tool_search` (all of them are deferred this way when uPresenter is connected as an app instead of the plugin), so when a tool is missing the assistant first looks it up with `tool_search`, then finds it with `searchTools`, reads its schema with `describeTool` and runs it with `callTool`. Claude keeps the full list (`.mcp.json`).
+Codex and ChatGPT fail or load only part of the tools when a server lists around 110 tools, so the Codex plugin (`.codex-mcp.json`) and the ChatGPT plugin (`mcp.json`) use the lean profile (`?tools=lean`): about 29 core tools plus three gateway tools, `searchTools`, `describeTool` and `callTool`. Codex may still keep some tools behind its own `tool_search` (all of them are deferred this way when uPresenter is connected as an app instead of the plugin), so when a tool is missing the assistant first looks it up with `tool_search`, then finds it with `searchTools`, reads its schema with `describeTool` and runs it with `callTool`. Claude keeps the full list (`.mcp.json`).
 
 ### ChatGPT
 

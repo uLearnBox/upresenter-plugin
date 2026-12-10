@@ -1,6 +1,6 @@
 ---
 name: create-live-quiz
-description: "Create a uPresenter Live quiz that a class plays live, each player joining with a code on their own phone or laptop, from a topic, notes or the question slides of an existing presentation; then publish it and give the teacher the link that opens the host screen and its join code. Use when the user wants a live class quiz, a game-show style quiz for the classroom, a quiz students join with a code, a review game to host, or wants to play a presentation's questions live, in any language (for example tạo quiz Live cho lớp, trò chơi trắc nghiệm có mã tham gia, crear un quiz en vivo para la clase, 做一个课堂实时测验, créer un quiz en direct)."
+description: "Create a uPresenter Live quiz that a class plays live, each player joining with a code on their own phone or laptop, from a topic, notes or the question slides of an existing presentation; then publish it and give the teacher the link that opens the host screen and its join code. Use when the user wants a live class quiz, a game-show style quiz for the classroom, a quiz students join with a code, a review game to host, or wants to play a presentation's questions live; also to give a Live quiz as self-paced practice or homework to a class with a deadline, to read how a live game, practice or exam went (scores, hardest questions, who needs help), to build a quiz from the question bank, and to keep Live class rosters, in any language (for example tạo quiz Live cho lớp, trò chơi trắc nghiệm có mã tham gia, giao bài luyện tập có hạn nộp, xem kết quả lớp chơi quiz hôm qua, crear un quiz en vivo para la clase, 做一个课堂实时测验, créer un quiz en direct)."
 ---
 
 # Create and host a uPresenter Live quiz
@@ -34,6 +34,7 @@ use `create-quiz` instead. When it is unclear which the user means, ask with the
 | A topic, notes, a text or a list of questions | Write the questions yourself, then `createLiveQuiz` |
 | A presentation with question slides | `createLiveQuizFromPresentation` with its id (`listPresentations` finds it) |
 | A request for uPresenter's own AI to write them | `generateLiveQuiz`, only when the connection lists it |
+| Questions already in the question bank | `searchLiveQuestionBank`, then `createLiveQuizFromBank` with the chosen ids in order |
 
 `generateLiveQuiz` spends credits of the user's account. Use it only when the user asks for it and
 agrees to the cost; writing the questions yourself costs nothing and gives the same quiz.
@@ -93,11 +94,75 @@ number and reason.
 Give the quiz title, the number of questions (and any left out), and the links: `editorUrl` to review
 or edit it, `hostUrl` to play it live, `joinUrl` for the players.
 
+## 6. Give it as practice or homework
+
+`createLivePractice` makes a link students play alone on their own device, at their own pace. It
+returns `studentUrl` and `code` to share with the class, and `resultsUrl` for the teacher.
+
+- `closesAt` is the deadline and `opensAt` the start, both ISO 8601 date-times with the user's time zone
+  (`2026-12-18T17:00:00+07:00`). Work out the date from what the user says ("Friday 5 pm") and the
+  current date, and say the exact date back to them. Leave both out for a link that stays open.
+- `kind` is how it runs. Choose with the user when they care; otherwise keep the default `practice`.
+
+| `kind` | Students |
+|---|---|
+| `practice` | play every question once, then get a second chance at the wrong ones |
+| `goal` | play reshuffled rounds until a target number of right answers or minutes |
+| `mastery` | replay the still-wrong questions until most are right |
+| `review` | play at most 10 questions, the least remembered first |
+
+To give it to one class, pass `classId` from `listLiveClasses`: a Live class roster, or a uPresenter
+class written `up:<id>`. The practice then appears in that class and its results in the class report
+(`manage-classes`). Without a class anyone with the link can play.
+
+A practice plays the quiz's published version, so publish a new or changed quiz first
+(`publishLiveQuiz`). `listLivePractices` lists the user's practice links with how many students started
+and finished.
+
+## 7. Read the results
+
+| The user asks about | Tools |
+|---|---|
+| A game hosted live | `listLiveSessions` with the quiz id, then `getLiveSessionReport` with its `roomId` |
+| A practice link | `listLivePractices`, then `getLivePracticeResults` with the practice id |
+
+Both reports give each question's text and how many got it right (`hardestQuestions` lists the
+weakest, by number) and each student's score, `score10`, level (T, H or C, Vietnamese Circular 27)
+and `wrongQuestions`. When several rooms match ("yesterday's game"), pick by `startedAt` and say which
+one you read; ask only when you cannot tell.
+
+- Answer the user's question first, in a few lines: the class average, the two or three hardest
+  questions with their text, and the students who need help. Do not paste the whole table unless asked.
+- Offer a useful next step: a short follow-up quiz on the weak questions (`createLiveQuiz`), or a
+  `mastery` practice of the same quiz.
+- The reports hold students' names and results. Use them only for what the user asked, and do not
+  repeat them anywhere else. The full report and the Circular 27 and 22 Excel exports are at
+  `reportUrl` and `resultsUrl`.
+
+## 8. Class rosters
+
+Live classes are simple rosters (a class number and a name per student) that players pick their name
+from, so reports follow the school's list; students need no account. uPresenter classes (students with
+accounts) belong to `manage-classes`, and `listLiveClasses` lists both.
+
+- `listLiveClasses` lists them with their student counts; `getLiveClassRoster` reads one roster.
+- `createLiveClass` takes `name`, optional `grade` and `schoolYear`, and `students` (up to 200, each with
+  `number` and `name`); `addLiveClassStudents` adds more. Check the list with the user before creating.
+
+## 9. Exams
+
+`listLiveExamRooms` lists the user's exam rooms; `getLiveExamRoomResults` reads one room: count,
+average, median, lowest and highest, section averages and each candidate's score. Exams are built and
+run in the app; report and summarise their results as in step 7.
+
 ## What the tools cannot do
 
 Point the user to the quiz editor (`editorUrl`) for these, and never pretend:
 
 - pictures, audio or video on questions, time limits and points per question, themes and game modes;
 - the other Live question types (drawing, word search, crossword, memory game and other activities);
+- adding bank questions to a quiz that already exists (`createLiveQuizFromBank` makes a new one);
+- building exams, changing or removing roster students, deleting a class;
 - adding or changing questions of a quiz that already exists, deleting a quiz;
-- running the game itself, assigning practice to a class, and reports.
+- running the game itself (moving between questions, pausing), notes on a student's result, and the
+  Excel exports of reports.

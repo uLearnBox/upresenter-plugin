@@ -1,0 +1,16 @@
+interface:
+  display_name: "Manage classes"
+  short_description: "Classes, students, assigned lessons and class reports"
+  brand_color: "#6655F0"
+  default_prompt: "Create a class called Grade 6A Science, give it my water cycle lesson, and tell me the join code."
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "upresenter"
+      description: "uPresenter MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.ubetas.com/mcp?tools=lean"

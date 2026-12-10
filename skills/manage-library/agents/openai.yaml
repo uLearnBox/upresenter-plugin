@@ -1,0 +1,16 @@
+interface:
+  display_name: "Manage presentations"
+  short_description: "Rename, copy, share, export and learner reports"
+  brand_color: "#6655F0"
+  default_prompt: "Make a copy of my water cycle lesson, share the original by public link, and give me a SCORM 2004 download."
+
+policy:
+  allow_implicit_invocation: true
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "upresenter"
+      description: "uPresenter MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.ubetas.com/mcp?tools=lean"
